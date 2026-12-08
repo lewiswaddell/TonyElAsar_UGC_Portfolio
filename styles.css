@@ -72,11 +72,30 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; }
 .hero h1 em { font-style: normal; color: var(--terracotta); }
 .hero__lede { font-size: 1.15rem; max-width: 34rem; margin: 1.5rem 0 2rem; color: var(--blush); }
 .hero__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero__email { margin-top: 1.25rem; font-size: 1rem; color: var(--terracotta-light); }
+.hero__email a { color: var(--cream); font-weight: 700; text-decoration-color: var(--terracotta); text-underline-offset: 4px; }
+.nav__email { color: var(--terracotta-light); }
 .hero__photo { position: relative; width: 100%; max-width: 460px; justify-self: end; }
 .hero__photo img {
   width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%;
   border-radius: var(--radius);
   box-shadow: 18px 18px 0 var(--rust);
+}
+.hero__video { max-width: 360px; }
+.hero__video video {
+  display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover;
+  border-radius: var(--radius); background: var(--espresso-deep);
+  box-shadow: 18px 18px 0 var(--rust);
+}
+.sound {
+  position: absolute; top: 14px; right: 14px;
+  font: 700 .8rem var(--body); color: var(--espresso);
+  background: var(--terracotta); border: 0; border-radius: 999px; padding: .45rem .85rem; cursor: pointer;
+}
+.hero__video figcaption {
+  position: absolute; left: 14px; bottom: 14px;
+  font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--cream); background: rgba(35, 26, 23, .7); padding: .35rem .7rem; border-radius: 999px;
 }
 .stats { list-style: none; display: flex; gap: clamp(1.5rem, 4vw, 3rem); margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(239, 214, 195, .2); }
 .stats strong { display: block; font-family: var(--display); font-size: 2.4rem; color: var(--terracotta); line-height: 1; }
@@ -168,7 +187,7 @@ section { padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 6vw, 5rem); }
 /* RESPONSIVE */
 @media (max-width: 860px) {
   .hero, .about, .contact { grid-template-columns: 1fr; }
-  .hero__photo { order: -1; max-width: 340px; justify-self: start; }
+  .hero__photo { order: -1; max-width: 300px; justify-self: start; }
   .about__photo { max-width: 420px; }
   .fit { grid-template-columns: 1fr; }
   .nav__links a:not(.nav__cta) { display: none; }

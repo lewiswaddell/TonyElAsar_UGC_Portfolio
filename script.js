@@ -17,4 +17,20 @@ document.querySelectorAll(".card").forEach((card) => {
   });
 });
 
+// Hero video sound toggle (plays muted by default so it can autoplay)
+const heroVideo = document.getElementById("heroVideo");
+const soundToggle = document.getElementById("soundToggle");
+if (heroVideo && soundToggle) {
+  soundToggle.addEventListener("click", () => {
+    heroVideo.muted = !heroVideo.muted;
+    if (!heroVideo.muted) heroVideo.play();
+    soundToggle.textContent = heroVideo.muted ? "Sound on" : "Sound off";
+    soundToggle.setAttribute("aria-pressed", String(!heroVideo.muted));
+  });
+  // Pause the hero when a portfolio video starts
+  document.addEventListener("play", (e) => {
+    if (e.target !== heroVideo) heroVideo.pause();
+  }, true);
+}
+
 document.getElementById("year").textContent = new Date().getFullYear();
